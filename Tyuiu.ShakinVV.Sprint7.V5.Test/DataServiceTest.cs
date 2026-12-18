@@ -23,7 +23,7 @@ namespace Tyuiu.ShakinVV.Sprint7.V5.Test
                     StockVVSh = 10,
                     PriceVVSh = 100.5,
                     NoteVVSh = "ок",
-                    SupplierNumVVSh = 2,
+                    SupplierNumVVSh = 89005030000,
                     SupplierNameVVSh = "Иванов",
                     SupplyDateVVSh = "2025-01-01",
                     SupplyQtyVVSh = 50
@@ -36,6 +36,7 @@ namespace Tyuiu.ShakinVV.Sprint7.V5.Test
             Assert.AreEqual(1, loaded.Count);
             Assert.AreEqual("Товар", loaded[0].NameVVSh);
             Assert.AreEqual(100.5, loaded[0].PriceVVSh, 0.01);
+            Assert.AreEqual(89005030000L, loaded[0].SupplierNumVVSh);
             Assert.AreEqual(1005.0, ds.GetSum(loaded), 0.01);
             Assert.AreEqual(10, ds.GetMaxStock(loaded));
 

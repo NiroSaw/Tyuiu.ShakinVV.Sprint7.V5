@@ -17,6 +17,10 @@ namespace Tyuiu.ShakinVV.Sprint7.V5
             InitializeComponent();
 
             dataGridViewDataVVSh.DataSource = bsVVSh;
+            dataGridViewDataVVSh.ReadOnly = false;
+            dataGridViewDataVVSh.CellEndEdit += dataGridViewDataVVSh_CellEndEdit;
+            dataGridViewDataVVSh.DataError += dataGridViewDataVVSh_DataError;
+
             comboBoxSortVVSh.Items.AddRange(new object[] { "По коду", "По названию", "По остатку" });
             comboBoxSortVVSh.SelectedIndex = 0;
 
@@ -28,15 +32,22 @@ namespace Tyuiu.ShakinVV.Sprint7.V5
             toolStripButtonChartVVSh.ToolTipText = "Показать гистограмму";
             toolStripButtonHelpVVSh.ToolTipText = "О программе и руководство";
 
-            dataGridViewDataVVSh.Columns["CodeVVSh"].HeaderText = "Код товара";
-            dataGridViewDataVVSh.Columns["NameVVSh"].HeaderText = "Название";
-            dataGridViewDataVVSh.Columns["StockVVSh"].HeaderText = "Остаток";
-            dataGridViewDataVVSh.Columns["PriceVVSh"].HeaderText = "Цена";
-            dataGridViewDataVVSh.Columns["NoteVVSh"].HeaderText = "Примечание";
-            dataGridViewDataVVSh.Columns["SupplierNumVVSh"].HeaderText = "№ поставщика";
-            dataGridViewDataVVSh.Columns["SupplierNameVVSh"].HeaderText = "Поставщик";
-            dataGridViewDataVVSh.Columns["SupplyDateVVSh"].HeaderText = "Срок поставки";
-            dataGridViewDataVVSh.Columns["SupplyQtyVVSh"].HeaderText = "Кол-во в поставке";
+            ApplyFiltersVVSh();
+        }
+
+        private void dataGridViewDataVVSh_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            BeginInvoke(new Action(() =>
+            {
+                ApplyFiltersVVSh();
+            }));
+        }
+
+        private void dataGridViewDataVVSh_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            e.ThrowException = false;
+            MessageBox.Show("Некорректное значение в ячейке. Проверьте числовые поля.", "Ошибка ввода",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void buttonOpenVVSh_Click(object sender, EventArgs e)
@@ -116,8 +127,15 @@ namespace Tyuiu.ShakinVV.Sprint7.V5
         private void buttonHelpVVSh_Click(object sender, EventArgs e)
         {
             MessageBox.Show(
-                "Оптовая база — управление товарами.\n" +
-                "Загрузка/сохранение CSV, добавление/удаление, поиск, сортировка, фильтр, статистика, график.\n" +
+                "Оптовая база — управление товарами.\n\n" +
+                "Краткое руководство пользователя:\n" +
+                "1. «Открыть» — загрузить CSV-файл.\n" +
+                "2. «Добавить» — добавить товар.\n" +
+                "3. «Удалить» — удалить выбранную строку.\n" +
+                "4. Ячейки таблицы можно редактировать напрямую.\n" +
+                "5. Поиск, сортировка и фильтр по поставщику работают сразу.\n" +
+                "6. «Статистика» и «График» показывают сводные данные.\n" +
+                "7. «Сохранить» — записать текущий список в CSV.\n\n" +
                 "Разработал: Шакин В.В.",
                 "О программе",
                 MessageBoxButtons.OK,
@@ -178,6 +196,19 @@ namespace Tyuiu.ShakinVV.Sprint7.V5
 
             bsVVSh.DataSource = null;
             bsVVSh.DataSource = query.ToList();
+
+            if (dataGridViewDataVVSh.Columns.Contains("CodeVVSh"))
+            {
+                dataGridViewDataVVSh.Columns["CodeVVSh"].HeaderText = "Код товара";
+                dataGridViewDataVVSh.Columns["NameVVSh"].HeaderText = "Название";
+                dataGridViewDataVVSh.Columns["StockVVSh"].HeaderText = "Остаток";
+                dataGridViewDataVVSh.Columns["PriceVVSh"].HeaderText = "Цена";
+                dataGridViewDataVVSh.Columns["NoteVVSh"].HeaderText = "Примечание";
+                dataGridViewDataVVSh.Columns["SupplierNumVVSh"].HeaderText = "№ поставщика";
+                dataGridViewDataVVSh.Columns["SupplierNameVVSh"].HeaderText = "Поставщик";
+                dataGridViewDataVVSh.Columns["SupplyDateVVSh"].HeaderText = "Срок поставки";
+                dataGridViewDataVVSh.Columns["SupplyQtyVVSh"].HeaderText = "Кол-во в поставке";
+            }
         }
     }
 }
