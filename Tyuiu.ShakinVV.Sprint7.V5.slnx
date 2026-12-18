@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Project.V5/">
+    <Project Path="Tyuiu.ShakinVV.Sprint7.V5.Lib/Tyuiu.ShakinVV.Sprint7.V5.Lib.csproj" Id="220d191b-02c3-40b6-90d5-40b527843d1c" />
+    <Project Path="Tyuiu.ShakinVV.Sprint7.V5.Test/Tyuiu.ShakinVV.Sprint7.V5.Test.csproj" Id="75cfc49b-073d-4ad2-a8eb-ad932cbffe67" />
+    <Project Path="Tyuiu.ShakinVV.Sprint7.V5/Tyuiu.ShakinVV.Sprint7.V5.csproj" Id="5113e8a4-8d27-49d9-8e35-c265e175798c" />
+  </Folder>
+</Solution>
