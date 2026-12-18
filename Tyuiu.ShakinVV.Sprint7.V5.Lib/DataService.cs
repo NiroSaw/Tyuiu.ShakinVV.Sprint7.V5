@@ -1,9 +1,9 @@
-﻿using System; 
+﻿using System;
 using System.Collections.Generic;
-using System.Globalization; 
-using System.IO; 
+using System.Globalization;
+using System.IO;
 using System.Linq;
-using System.Text; 
+using System.Text;
 
 namespace Tyuiu.ShakinVV.Sprint7.V5.Lib
 {
@@ -44,7 +44,7 @@ namespace Tyuiu.ShakinVV.Sprint7.V5.Lib
                         StockVVSh = int.Parse(p[2].Trim()),
                         PriceVVSh = double.Parse(p[3].Trim(), CultureInfo.InvariantCulture),
                         NoteVVSh = p[4].Trim(),
-                        SupplierNumVVSh = int.Parse(p[5].Trim()),
+                        SupplierNumVVSh = long.Parse(p[5].Trim()),
                         SupplierNameVVSh = p[6].Trim(),
                         SupplyDateVVSh = p[7].Trim(),
                         SupplyQtyVVSh = int.Parse(p[8].Trim())
