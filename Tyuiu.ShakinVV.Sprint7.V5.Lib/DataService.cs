@@ -95,7 +95,7 @@ namespace Tyuiu.ShakinVV.Sprint7.V5.Lib
                 ? 0
                 : list.Average(x => x.PriceVVSh);
 
-        public int GetMinStock(List<ProductVVSh> list) =>
+        public int GetMinStock(List<ProductVVSh> list) => 
             list == null || list.Count == 0
                 ? 0
                 : list.Min(x => x.StockVVSh);

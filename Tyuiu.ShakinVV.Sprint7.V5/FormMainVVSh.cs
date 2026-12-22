@@ -184,7 +184,7 @@ namespace Tyuiu.ShakinVV.Sprint7.V5
             switch (comboBoxSortVVSh.SelectedIndex)
             {
                 case 0:
-                    query = query.OrderBy(p => p.CodeVVSh);
+                    query = query.OrderBy(p => p.CodeVVSh); 
                     break;
                 case 1:
                     query = query.OrderBy(p => p.NameVVSh);

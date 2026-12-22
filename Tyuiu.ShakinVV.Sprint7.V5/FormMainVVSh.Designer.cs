@@ -226,7 +226,7 @@
             this.Name = "FormMainVVSh";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Оптовая база — Управление товарами (Шакин В.В.)";
-
+             
             this.menuStripMainVVSh.ResumeLayout(false);
             this.menuStripMainVVSh.PerformLayout();
             this.toolStripMainVVSh.ResumeLayout(false);

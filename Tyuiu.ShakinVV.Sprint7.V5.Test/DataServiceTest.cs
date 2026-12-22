@@ -57,9 +57,9 @@ namespace Tyuiu.ShakinVV.Sprint7.V5.Test
         }
 
         [TestMethod]
-        public void StatsFilledTest()
+        public void StatsFilledTest()  
         {
-            var ds = new DataService();
+            var ds = new DataService(); 
             var data = new List<ProductVVSh>
             {
                 new ProductVVSh { CodeVVSh = 1, StockVVSh = 5,  PriceVVSh = 10 },
